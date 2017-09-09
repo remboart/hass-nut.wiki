@@ -68,18 +68,18 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 Ensure that usbutils is installed so we can use lsusb to get some info from the UPS, else:  
 sudo apt-get install usbutils  
 sudo nano /etc/nut/ups.conf  
-[eaton]  
+[UPS1]  
         driver = usbhid-ups  
         port = auto  
-        desc = "Eaton UPS"  
+        desc = "UPS1"  
 and save (CTRL+X, then Y)  
 sudo nano /etc/nut/upsd.conf  
 LISTEN 127.0.0.1 3493  
-LISTEN 192.168.2.x 3493   # gewenste netwerkkaart ip  
+LISTEN 192.168.i.p 3493   # gewenste netwerkkaart ip  
 
 sudo nano /etc/nut/upsd.users and adding the following:  
 [admin]  
-        password = youradmpass  
+        password = pass  
         actions = SET  
         instcmds = ALL  
 [upsmon_local]  
@@ -89,7 +89,7 @@ sudo nano /etc/nut/upsd.users and adding the following:
         password  = remote_pass  
         upsmon slave  
 sudo nano /etc/nut/upsmon.conf  
-MONITOR friendly_name@localhost 1 upsmon_local local_pass master  
+MONITOR UPS1@localhost 1 upsmon_local local_pass master  
 sudo nano /etc/nut/nut.conf  
 MODE=netserver  
 sudo systemctl status nut-server.service  
@@ -101,7 +101,7 @@ nut        524     1  0 17:31 ?        00:00:00 /lib/nut/upsd
 root       526     1  0 17:31 ?        00:00:00 /lib/nut/upsmon  
 nut        527   526  0 17:31 ?        00:00:00 /lib/nut/upsmon  
 pi         688   574  0 18:52 pts/1    00:00:00 grep --color=auto ups  
-upsc eaton  
+upsc UPS1  
 Init SSL without certificate database  
 battery.charge: 100  
 battery.runtime: 3953  
@@ -323,13 +323,13 @@ Initieer een snelle batterij test.
 Look at the files. https://github.com/remboart/hass-nut/tree/home-assistant
 
 
-## Complete NUT configuratie files
+## Complete NUT configuration files
 
 
 ### ###### nut.conf #######
     MODE=standalone
 ### ###### ups.conf #######
-    [smartups]
+    [UPS2]
             driver = usbhid-ups
             port = auto
             desc = "APC SmartUPS"
@@ -380,7 +380,7 @@ Look at the files. https://github.com/remboart/hass-nut/tree/home-assistant
     # RUN_AS_USER nobody
     # --------------------------------------------------------------------------
     # MONITOR <system> <powervalue> <username> <password> ("master"|"slave")
-    MONITOR smartups@192.168.i.p 1 monmaster pass master
+    MONITOR UPS2@192.168.i.p 1 monmaster pass master
     # --------------------------------------------------------------------------
     # MINSUPPLIES <num>
     MINSUPPLIES 1

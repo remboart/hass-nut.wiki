@@ -6,6 +6,14 @@
 
 
 
+## NUT in Hassio:
+
+
+Add addon repository: https://github.com/asciinaut/hassio-addons
+Install Network UPS Tools.
+Configure username, password and ups-name in config screen of the addon.
+
+
 ## NUT installatie kort (Ubuntu)
 
 

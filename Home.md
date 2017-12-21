@@ -12,6 +12,37 @@
 Add addon repository: https://github.com/asciinaut/hassio-addons
 Install Network UPS Tools.
 Configure username, password and ups-name in config screen of the addon.
+Add sensor in the appropriate yaml file:
+
+
+`- platform: nut`
+
+    name: UPS
+
+    host: 127.0.0.1
+
+    port: 3493
+
+    alias: UPS
+
+    username: nut
+
+    password: nut
+
+    resources:
+
+      - ups.status
+      - battery.charge
+      - battery.runtime
+      - battery.voltage
+      - ups.mfr
+      - ups.model
+      - ups.serial
+      - input.voltage
+      - ups.beeper.status
+      - ups.test.result
+      - battery.temperature`
+
 
 
 ## NUT installatie kort (Ubuntu)

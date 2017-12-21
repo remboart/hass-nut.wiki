@@ -6,6 +6,7 @@
 
 
 
+
 ## NUT in Hassio:
 
 
@@ -41,8 +42,8 @@ Add sensor in the appropriate yaml file:
       - input.voltage
       - ups.beeper.status
       - ups.test.result
-      - battery.temperature`
-
+      - battery.temperature
+`
 
 
 ## NUT installatie kort (Ubuntu)

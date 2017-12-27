@@ -13,7 +13,7 @@
 Add addon repository: https://github.com/asciinaut/hassio-addons
 Install Network UPS Tools.
 Configure username, password and ups-name in config screen of the addon.
-Add sensor in the appropriate yaml file:
+Add sensor in the appropriate yaml file (copy from code tab, sensor.yaml):
 
 
 `- platform: nut`
@@ -44,6 +44,27 @@ Add sensor in the appropriate yaml file:
       - ups.test.result
       - battery.temperature
 `
+
+
+If you can, find nut directory/bin and execute:
+
+`upsc UPS` For list of all sensor values that your UPS model supports.
+Configure UPS to your UPS-name.
+
+`upsrw UPS@localhost` For list of all values you could set:  
+[battery.charge.low]  
+Remaining battery level when UPS switches to LB (percent)  
+Type: STRING  
+Maximum length: 10  
+Value: 10  
+`upsrw -s ups.beeper.status=1 -u admin -p passwd UPS@localhost`
+
+`upscmd -l UPS@localhost` For list of all commands:  
+beeper.disable - Disable the UPS beeper  
+beeper.enable - Enable the UPS beeper  
+test.panel.start - Start testing the UPS panel  
+`upscmd -u admin -p passwd UPS@localhost test.battery.start.quick`
+
 
 
 ## NUT installatie kort (Ubuntu)
@@ -360,7 +381,7 @@ Initieer een snelle batterij test.
 ## Home Assistant .yaml configuratie voor NUT
 
 
-Look at the files. https://github.com/remboart/hass-nut/tree/home-assistant
+Look at the files in the code-tab https://github.com/remboart/hass-nut/tree/home-assistant
 
 
 ## Complete NUT configuration files

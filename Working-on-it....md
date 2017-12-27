@@ -46,7 +46,7 @@ Add sensor in the appropriate yaml file (copy from code tab, sensor.yaml):
 `
 
 
-If you can, find nut directory/bin and execute:
+If you can, find in webTerminal nut directory/bin and execute:
 
 `upsc UPS` For list of all sensor values that your UPS model supports.
 Configure UPS to your UPS-name.
